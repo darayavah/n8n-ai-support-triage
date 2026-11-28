@@ -1,0 +1,63 @@
+{
+  "id": "triageErrHandler",
+  "name": "AI Support Triage – Error handler",
+  "description": null,
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9be75c54-f09f-4829-88ac-5482da924b95",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "support-bot@your-domain.example",
+        "toEmail": "n8n-admin@your-domain.example",
+        "subject": "=n8n failure: {{ $json.workflow.name }} / {{ $json.execution.lastNodeExecuted }}",
+        "emailFormat": "text",
+        "text": "=Workflow: {{ $json.workflow.name }}\nNode: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error.message }}\nExecution: {{ $json.execution.url }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a07a71f9-a67d-43f9-a1d0-b0de2ba1073d",
+      "name": "Email admin",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "cTqYJyzfkkbUKYwW",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Email admin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

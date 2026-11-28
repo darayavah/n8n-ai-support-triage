@@ -1,0 +1,1 @@
+{"name":"Tobias Rauch","email":"it@alpenwerk.example","system":"Customer portal","subject":"PDF export shows US date format","description":"When I export an order confirmation as PDF from the customer portal, dates appear as MM/DD/YYYY instead of DD.MM.YYYY. The on-screen view is correct, so we can work around it for now."}

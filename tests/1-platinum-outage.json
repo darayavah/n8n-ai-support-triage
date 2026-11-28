@@ -1,0 +1,1 @@
+{"name":"Lena Brandt","email":"ops@nordgrid-energy.example","system":"SAP","subject":"SAP billing run fails for all users","description":"Since 07:30 the nightly billing run in SAP aborts with a short dump and none of our 40 billing clerks can post invoices. Month-end closing is today. No workaround found."}
